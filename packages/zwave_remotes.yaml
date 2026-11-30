@@ -40,6 +40,14 @@ homeassistant:
 
 automation remotes:
 
+  # Matched on property_key_name ('001'/'002', the raw Central Scene button
+  # index) rather than the event's `label` field -- confirmed via direct
+  # testing that Z-Wave JS's device config database can change `label` from
+  # the generic "Scene 001"/"Scene 002" to a device-specific human-readable
+  # name (e.g. "Upper Paddle") independently of any automation here, which
+  # silently broke both of these when it happened (matched nothing, so the
+  # physical buttons appeared to just stop working). property_key_name is
+  # the stable identifier that isn't affected by that.
   ################################################
   ## Switches
   ################################################
@@ -58,7 +66,7 @@ automation remotes:
         # If Top button 1x
         - conditions:
           - condition: template
-            value_template: "{{ trigger.event.data.label == 'Scene 001' and trigger.event.data.value == 'KeyPressed' }}"
+            value_template: "{{ trigger.event.data.property_key_name == '001' and trigger.event.data.value == 'KeyPressed' }}"
           sequence:
             - service: cover.open_cover
               target:
@@ -66,7 +74,7 @@ automation remotes:
         # If Bottom button 1x
         - conditions:
           - condition: template
-            value_template: "{{ trigger.event.data.label == 'Scene 002' and trigger.event.data.value == 'KeyPressed' }}"
+            value_template: "{{ trigger.event.data.property_key_name == '002' and trigger.event.data.value == 'KeyPressed' }}"
           sequence:
             - service: cover.close_cover
               target:
@@ -91,7 +99,7 @@ automation remotes:
         # If Top button 1x
         - conditions:
           - condition: template
-            value_template: "{{ trigger.event.data.label == 'Scene 001' and trigger.event.data.value == 'KeyPressed' }}"
+            value_template: "{{ trigger.event.data.property_key_name == '001' and trigger.event.data.value == 'KeyPressed' }}"
           sequence:
             - service: switch.turn_on
               target:
@@ -99,7 +107,7 @@ automation remotes:
         # # If Top button held
         # - conditions:
         #   - condition: template
-        #     value_template: "{{ trigger.event.data.label == 'Scene 001' and trigger.event.data.value == 'KeyHeldDown' }}"
+        #     value_template: "{{ trigger.event.data.property_key_name == '001' and trigger.event.data.value == 'KeyHeldDown' }}"
         #   sequence:
         #     - repeat:
         #         while: '{{ repeat.index <= 5 | int and states.light.nightstand_lamp.attributes.brightness|default(0) <  255 }}'
@@ -116,7 +124,7 @@ automation remotes:
         # If Top button 2x
         - conditions:
           - condition: template
-            value_template: "{{ trigger.event.data.label == 'Scene 001' and trigger.event.data.value == 'KeyPressed2x' }}"
+            value_template: "{{ trigger.event.data.property_key_name == '001' and trigger.event.data.value == 'KeyPressed2x' }}"
           sequence:
             - service: light.turn_on
               target:
@@ -131,7 +139,7 @@ automation remotes:
         # If Bottom button 1x
         - conditions:
           - condition: template
-            value_template: "{{ trigger.event.data.label == 'Scene 002' and trigger.event.data.value == 'KeyPressed' }}"
+            value_template: "{{ trigger.event.data.property_key_name == '002' and trigger.event.data.value == 'KeyPressed' }}"
           sequence:
             - service: switch.turn_off
               target:
@@ -139,7 +147,7 @@ automation remotes:
         # # If Bottom button held
         # - conditions:
         #   - condition: template
-        #     value_template: "{{ trigger.event.data.label == 'Scene 002' and trigger.event.data.value == 'KeyHeldDown' }}"
+        #     value_template: "{{ trigger.event.data.property_key_name == '002' and trigger.event.data.value == 'KeyHeldDown' }}"
         #   sequence:
         #     - repeat:
         #         while: '{{ repeat.index <= 5 | int and states.light.nightstand_lamp.attributes.brightness|default(0) > 51 }}'
@@ -156,7 +164,7 @@ automation remotes:
         # If Bottom button 2x
         - conditions:
           - condition: template
-            value_template: "{{ trigger.event.data.label == 'Scene 002' and trigger.event.data.value == 'KeyPressed2x' }}"
+            value_template: "{{ trigger.event.data.property_key_name == '002' and trigger.event.data.value == 'KeyPressed2x' }}"
           sequence:
             - service: light.turn_off
               target:
@@ -169,7 +177,7 @@ automation remotes:
         # If Bottom button 3x
         - conditions:
           - condition: template
-            value_template: "{{ trigger.event.data.label == 'Scene 002' and trigger.event.data.value == 'KeyPressed3x' }}"
+            value_template: "{{ trigger.event.data.property_key_name == '002' and trigger.event.data.value == 'KeyPressed3x' }}"
           sequence:
             - service: alarm_control_panel.alarm_arm_night
               entity_id: alarm_control_panel.alarm_system
@@ -194,7 +202,7 @@ automation remotes:
   #       # If Top button 1x
   #       - conditions:
   #         - condition: template
-  #           value_template: "{{ trigger.event.data.label == 'Scene 001' and trigger.event.data.value == 'KeyPressed' }}"
+  #           value_template: "{{ trigger.event.data.property_key_name == '001' and trigger.event.data.value == 'KeyPressed' }}"
   #         sequence:
   #           - service: light.turn_on
   #             target:
@@ -205,7 +213,7 @@ automation remotes:
   #       # If Top button held
   #       - conditions:
   #         - condition: template
-  #           value_template: "{{ trigger.event.data.label == 'Scene 001' and trigger.event.data.value == 'KeyHeldDown' }}"
+  #           value_template: "{{ trigger.event.data.property_key_name == '001' and trigger.event.data.value == 'KeyHeldDown' }}"
   #         sequence:
   #           - repeat:
   #               while: '{{ repeat.index <= 5 | int and states.light.workroom_light.attributes.brightness|default(0) <  255 }}'
@@ -221,7 +229,7 @@ automation remotes:
   #       # If Bottom button 1x
   #       - conditions:
   #         - condition: template
-  #           value_template: "{{ trigger.event.data.label == 'Scene 002' and trigger.event.data.value == 'KeyPressed' }}"
+  #           value_template: "{{ trigger.event.data.property_key_name == '002' and trigger.event.data.value == 'KeyPressed' }}"
   #         sequence:
   #           - service: light.turn_off
   #             target:
@@ -231,7 +239,7 @@ automation remotes:
   #       # If Bottom button held
   #       - conditions:
   #         - condition: template
-  #           value_template: "{{ trigger.event.data.label == 'Scene 002' and trigger.event.data.value == 'KeyHeldDown' }}"
+  #           value_template: "{{ trigger.event.data.property_key_name == '002' and trigger.event.data.value == 'KeyHeldDown' }}"
   #         sequence:
   #           - repeat:
   #               while: '{{ repeat.index <= 5 | int and states.light.workroom_light.attributes.brightness|default(0) > 51 }}'
