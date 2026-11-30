@@ -36,17 +36,14 @@ homeassistant:
 
     automation.basement_radon_led_alert:
       <<: *customize
-      friendly_name: "Basement Radon LED Alert"
       icon: mdi:led-strip-variant
 
     automation.basement_radon_led_toggle_effect:
       <<: *customize
-      friendly_name: "Basement Radon LED Toggle Effect"
       icon: mdi:led-strip-variant
 
     automation.basement_radon_high_notification:
       <<: *customize
-      friendly_name: "Send Notification on High Radon"
       icon: mdi:message-text
 
 ################################################

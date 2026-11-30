@@ -52,7 +52,6 @@ homeassistant:
 
     automation.mold_risk_notification:
       <<: *customize
-      friendly_name: "Send Notification on Mold Risk"
       icon: mdi:water-percent-alert
 
 ################################################

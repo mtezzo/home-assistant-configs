@@ -26,37 +26,30 @@ homeassistant:
 
     automation.auto_away:
       <<: *customize
-      friendly_name: "Auto Away"
       icon: mdi:robot
 
     automation.auto_home:
       <<: *customize
-      friendly_name: "Auto Home"
       icon: mdi:robot
 
     automation.guest_mode_disarm:
       <<: *customize
-      friendly_name: "Disarm Alarm on Guest Mode"
       icon: mdi:account
 
     automation.guest_mode_restore:
       <<: *customize
-      friendly_name: "Restore Alarm State When Guest Mode Ends"
       icon: mdi:account
 
     automation.guest_mode_auto_disable:
       <<: *customize
-      friendly_name: "Auto-Disable Guest Mode After Return"
       icon: mdi:account-clock
 
     automation.vacation_occupancy_evening_on:
       <<: *customize
-      friendly_name: "Vacation Occupancy Simulation - Evening On"
       icon: mdi:lightbulb-multiple-outline
 
     automation.vacation_occupancy_night_routine:
       <<: *customize
-      friendly_name: "Vacation Occupancy Simulation - Night Routine"
       icon: mdi:bed-clock
 
     ################################################

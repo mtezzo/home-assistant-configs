@@ -34,60 +34,48 @@ homeassistant:
 
     automation.persistence_publish_alarm_control_panel:
       <<: *customize
-      friendly_name: "Persistence Publish (Alarm System)"
       icon: mdi:alarm
 
     automation.persistence_subscribe_alarm_control_panel:
       <<: *customize
-      friendly_name: "Persistence Subscribe (Alarm System)"
       icon: mdi:alarm
 
     automation.trigger_alarm_on_binary_sensor:
       <<: *customize
-      friendly_name: "Trigger Alarm on Binary Sensor"
 
     automation.trigger_alarm_on_exterior_door:
       <<: *customize
-      friendly_name: "Trigger Alarm on Exterior Door (Away or Night)"
 
     automation.night_alarm_resolve_on_arrival:
       <<: *customize
-      friendly_name: "Resolve Night Alarm on Late Arrival"
       icon: mdi:shield-check
 
     automation.alarm_triggered_notification:
       <<: *customize
-      friendly_name: "Send Notification on Alarm Trigger"
       icon: mdi:message-text
 
     automation.trigger_notification_on_sensor_tamper:
       <<: *customize
-      friendly_name: "Send Notification on Tamper"
       icon: mdi:message-text
 
     automation.trigger_notification_on_smoke:
       <<: *customize
-      friendly_name: "Send Notification on Smoke"
       icon: mdi:alarm-bell
 
     automation.trigger_notification_on_co:
       <<: *customize
-      friendly_name: "Send Notification on Carbon Monoxide"
       icon: mdi:alarm-bell
 
     automation.trigger_notification_on_water_leak:
       <<: *customize
-      friendly_name: "Send Notification on Water Leak"
       icon: mdi:water-alert
 
     automation.trigger_notification_on_garage_door_open:
       <<: *customize
-      friendly_name: "Send Notification on Garage Door Left Open"
       icon: mdi:message-text
 
     automation.life_safety_led_indicator:
       <<: *customize
-      friendly_name: "Life Safety LED Indicator"
       icon: mdi:fire-alert
 
     ################################################

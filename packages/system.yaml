@@ -26,17 +26,14 @@ homeassistant:
 
     automation.startup_notification:
       <<: *customize
-      friendly_name: "Startup Notification"
       icon: mdi:message-text
 
     automation.update_notification:
       <<: *customize
-      friendly_name: "Update Notification"
       icon: mdi:message-text
 
     automation.critical_automation_watchdog:
       <<: *customize
-      friendly_name: "Critical Automation Watchdog"
       icon: mdi:shield-alert
 
     ################################################

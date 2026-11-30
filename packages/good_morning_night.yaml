@@ -22,32 +22,26 @@ homeassistant:
 
     automation.auto_morning:
       <<: *customize
-      friendly_name: "Auto Morning"
       icon: mdi:robot
 
     automation.auto_evening:
       <<: *customize
-      friendly_name: "Auto Evening"
       icon: mdi:robot
 
     automation.auto_night_weekday:
       <<: *customize
-      friendly_name: "Auto Night (Work Nights)"
       icon: mdi:robot
 
     automation.auto_night_weekend:
       <<: *customize
-      friendly_name: "Auto Night (Weekends & Guest Mode)"
       icon: mdi:robot
 
     automation.auto_sunrise:
       <<: *customize
-      friendly_name: "Auto Sunrise (Weekdays)"
       icon: mdi:robot
 
     automation.manual_night:
       <<: *customize
-      friendly_name: "Manual Night (Bedside Switch)"
       icon: mdi:weather-night
 
     ################################################

@@ -30,17 +30,14 @@ homeassistant:
 
     automation.device_overheat_notification:
       <<: *customize
-      friendly_name: "Send Notification on Device Overheat"
       icon: mdi:thermometer-alert
 
     automation.device_temperature_warning:
       <<: *customize
-      friendly_name: "Send Notification on High Device Temperature"
       icon: mdi:thermometer-high
 
     automation.refresh_device_health_values:
       <<: *customize
-      friendly_name: "Refresh Device Health Values"
       icon: mdi:refresh
 
 ################################################

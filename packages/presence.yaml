@@ -26,27 +26,22 @@ homeassistant:
 
     automation.person_arriving:
       <<: *expose
-      friendly_name: "Mark person as just arrived"
       icon: mdi:map-marker
 
     automation.person_home:
       <<: *expose
-      friendly_name: "Mark person as home"
       icon: mdi:map-marker
 
     automation.person_departing:
       <<: *expose
-      friendly_name: "Mark person as just left"
       icon: mdi:map-marker
 
     automation.person_away:
       <<: *expose
-      friendly_name: "Mark person as away"
       icon: mdi:map-marker
 
     automation.person_vacation:
       <<: *expose
-      friendly_name: "Mark person as extended away"
       icon: mdi:map-marker
 
     ################################################
